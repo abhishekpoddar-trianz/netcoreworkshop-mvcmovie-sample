@@ -1,18 +1,22 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Web;
-using System.Web.Mvc;
 using System.Web.Optimization;
-using System.Web.Routing;
 using Autofac;
 using Autofac.Integration.Mvc;
+using Microsoft.AspNetCore.Mvc;
+
+using Microsoft.AspNetCore.Routing;
+
+using Microsoft.AspNetCore.Http;
+
+using System.Threading.Tasks;
+
 
 namespace MvcMovie
 {
-    public class MvcApplication : System.Web.HttpApplication
-    {
-        protected void Application_Start()
+    public class MvcApplication     {
+RequestDelegate _next = null;        protected void Application_Start()
         {
             var containerBuilder = CreateContainerBuilder();
 
@@ -53,5 +57,5 @@ namespace MvcMovie
 
             return builder;
         }
-    }
+publicMvcApplication(RequestDelegatenext){}    }
 }

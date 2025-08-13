@@ -1,12 +1,13 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Data.Entity;
 using System.Linq;
-using System.Web.Mvc;
 using FluentAssertions;
 using MvcMovie.Controllers;
 using MvcMovie.Models;
 using Xunit;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace MvcMove.Tests.Integration
 {

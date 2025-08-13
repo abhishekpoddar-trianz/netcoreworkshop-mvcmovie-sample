@@ -1,10 +1,11 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
-using System.Web.Mvc;
 using BenchmarkDotNet.Attributes;
 using BenchmarkDotNet.Running;
 using MvcMovie.Controllers;
 using MvcMovie.Models;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace MvcMovies.Tests.Benchmarks
 {

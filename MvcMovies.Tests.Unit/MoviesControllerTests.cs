@@ -1,13 +1,16 @@
-﻿using MvcMovie.Controllers;
+using MvcMovie.Controllers;
 using System;
 using System.Collections.Generic;
 using System.Data.Entity;
 using System.Linq;
-using System.Web.Mvc;
 using FluentAssertions;
 using Moq;
 using MvcMovie.Models;
 using Xunit;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc.Rendering;
+
 // ReSharper disable ObjectCreationAsStatement
 // ReSharper disable LocalizableElement
 // ReSharper disable PossibleNullReferenceException
@@ -81,7 +84,7 @@ namespace MvcMovie.Tests.Unit
             public void SetsViewBagMovieGenreToDistinctListOfGenres()
             {
                 var result = _sut.Index("", "") as ViewResult;
-                var x = result.ViewBag.MovieGenre as SelectList;
+                var x = result.ViewData["MovieGenre"] as SelectList;
 
                 x.Count().Should().Be(3);
                 x.Should().Contain(thing => thing.Text == "Romance");
@@ -206,7 +209,7 @@ namespace MvcMovie.Tests.Unit
             {
                 var searchString = "blahblah";
 
-                var result = _sut.Index(new FormCollection(), searchString);
+                var result = _sut.Index(new FormCollection(new Dictionary<string, Microsoft.Extensions.Primitives.StringValues>()), searchString);
 
                 result.Should().Be($"<h3> From [HttpPost]Index: {searchString}</h3>");
             }
@@ -245,7 +248,7 @@ namespace MvcMovie.Tests.Unit
             [Fact]
             public void NoID_ReturnsBadRequest()
             {
-                var result = _sut.Details(null) as HttpStatusCodeResult;
+                var result = _sut.Details(null) as StatusCodeResult;
 
                 result.StatusCode.Should().Be(400);
             }
@@ -255,7 +258,7 @@ namespace MvcMovie.Tests.Unit
             {
                 var result = _sut.Details(3);
 
-                result.GetType().Name.Should().Be("HttpNotFoundResult");
+                result.GetType().Name.Should().Be("NotFoundResult");
             }
 
             [Fact]
